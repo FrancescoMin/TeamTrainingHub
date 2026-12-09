@@ -69,13 +69,14 @@ public class IscrizioneAllenamentoCLI extends GenericaCLI{
     }
 
     private void gestisciAllenamento(List<AllenamentoBean> allenamenti, int scelta) {
-        System.out.println("Sicuro di voler accettare l'allenamento in data " + allenamenti.get(scelta+1).getData() + " alle ore " + allenamenti.get(scelta).getOrarioInizio() + " fino alle ore " + allenamenti.get(scelta).getOrarioFine() + " con descrizione " + allenamenti.get(scelta).getDescrizione() + "?");
+        AllenamentoBean selezionato = allenamenti.get(scelta - 1);
+        System.out.println("Sicuro di voler accettare l'allenamento in data " + selezionato.getData() + " alle ore " + selezionato.getOrarioInizio() + " fino alle ore " + selezionato.getOrarioFine() + " con descrizione " + selezionato.getDescrizione() + "?");
         System.out.println("Inserire 'accetta' per accettare, un'altra stringa per rifiutare");
         String risposta = scanner.next().toLowerCase();
 
         IscrizioneAllenamentoCtrlApplicativo iscrivitiallenamentoctrlapplicativo = new IscrizioneAllenamentoCtrlApplicativo();
         if (risposta.equals("accetta")) {
-            iscrivitiallenamentoctrlapplicativo.accettaAllenamento(allenamenti.get(scelta));
+            iscrivitiallenamentoctrlapplicativo.accettaAllenamento(selezionato);
         } else {
             System.out.println("Scelta non valida");
         }

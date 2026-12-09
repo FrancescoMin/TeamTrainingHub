@@ -32,6 +32,7 @@ public class LoginCLI extends GenericaCLI {
                 switch(scelta) {
                     case "1":
                         prossimaPagina = RegistrazioneCLI.class.getName();
+                        continua = false;
                         break;
                     case "2", "3":
                         System.out.println("Funzionalità non implementata");

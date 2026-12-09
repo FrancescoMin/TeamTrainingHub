@@ -53,6 +53,7 @@ public class CreazioneSquadraCLI extends GenericaCLI{
             CreazioneSquadraCtrlApplicativo creazionesquadractrlapplicativo = new CreazioneSquadraCtrlApplicativo();
             try {
                 creazionesquadractrlapplicativo.creazioneSquadra(nomeSquadra);
+                ciclo = false;
             }
             catch (Exception e) {
                 System.out.println("Errore durante la creazione della squadra: " + e.getMessage());

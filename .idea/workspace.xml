@@ -7,16 +7,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d48fabd9-9d0c-4832-9762-f7ff2f4fd62e" name="Changes" comment="Fix Observer e fix SQL">
+    <list default="true" id="d48fabd9-9d0c-4832-9762-f7ff2f4fd62e" name="Changes" comment="Fix RegistrazioneBean, Fix RegistrazioneCtrlApplicativo per salvataggio utente, fix UtenteDAOJSON e UtenteDAOMySQL, fix verificaEsistenzaSquadra">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/ctrl_applicativo/RegistrazioneCtrlApplicativo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/ctrl_applicativo/RegistrazioneCtrlApplicativo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/engineering/bean/RegistrazioneBean.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/engineering/bean/RegistrazioneBean.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/engineering/dao/SquadraDAOMySQL.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/engineering/dao/SquadraDAOMySQL.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/engineering/dao/UtenteDAOJSON.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/engineering/dao/UtenteDAOJSON.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/engineering/dao/UtenteDAOMySQL.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/engineering/dao/UtenteDAOMySQL.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/viste/second/CreazioneAllenamentoCLI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/viste/second/CreazioneAllenamentoCLI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/viste/second/CreazioneSquadraCLI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/viste/second/CreazioneSquadraCLI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/viste/second/GestisciRichiesteCLI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/viste/second/GestisciRichiesteCLI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/viste/second/IscrizioneAllenamentoCLI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/viste/second/IscrizioneAllenamentoCLI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/viste/second/LoginCLI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/viste/second/LoginCLI.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/config.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/config.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/connection.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/connection.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/demo.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/demo.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/persistenza/squadre/torvergata.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/persistenza/squadre/torvergata.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/persistenza/utenti/francesco@gmail.com.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/persistenza/utenti/francesco@gmail.com.json" afterDir="false" />
     </list>
@@ -254,7 +252,8 @@
       <workItem from="1791289767743" duration="5402000" />
       <workItem from="1795006793985" duration="2862000" />
       <workItem from="1795440012550" duration="434000" />
-      <workItem from="1796833860823" duration="645000" />
+      <workItem from="1796833860823" duration="1413000" />
+      <workItem from="1796852351397" duration="518000" />
     </task>
     <task id="LOCAL-00001" summary="Inizio settaggio database">
       <option name="closed" value="true" />
@@ -640,7 +639,15 @@
       <option name="project" value="LOCAL" />
       <updated>1791293632046</updated>
     </task>
-    <option name="localTasksCounter" value="49" />
+    <task id="LOCAL-00049" summary="Fix RegistrazioneBean, Fix RegistrazioneCtrlApplicativo per salvataggio utente, fix UtenteDAOJSON e UtenteDAOMySQL, fix verificaEsistenzaSquadra">
+      <option name="closed" value="true" />
+      <created>1796834715094</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1796834715094</updated>
+    </task>
+    <option name="localTasksCounter" value="50" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -658,7 +665,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Sistemazione Viste e controller grafici" />
     <MESSAGE value="Creazione EccezioneAllenamento" />
     <MESSAGE value="Test Francesco Minotti" />
     <MESSAGE value="Eliminazione Eccezione generica" />
@@ -683,6 +689,7 @@
     <MESSAGE value="fix code smell 2" />
     <MESSAGE value="fix code smell java 16" />
     <MESSAGE value="Fix Observer e fix SQL" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fix Observer e fix SQL" />
+    <MESSAGE value="Fix RegistrazioneBean, Fix RegistrazioneCtrlApplicativo per salvataggio utente, fix UtenteDAOJSON e UtenteDAOMySQL, fix verificaEsistenzaSquadra" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix RegistrazioneBean, Fix RegistrazioneCtrlApplicativo per salvataggio utente, fix UtenteDAOJSON e UtenteDAOMySQL, fix verificaEsistenzaSquadra" />
   </component>
 </project>

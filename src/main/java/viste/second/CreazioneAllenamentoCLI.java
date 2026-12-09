@@ -52,6 +52,7 @@ public class CreazioneAllenamentoCLI extends GenericaCLI{
                 System.out.println("Errore durante la creazione dell'allenamento: " + e.getMessage());
             }
         }
+        spostamento(prossimaPagina);
     }
 
     private int inserisciMese() throws EccezioneAllenamentoInvalido {

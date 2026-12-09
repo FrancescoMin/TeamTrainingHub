@@ -48,7 +48,7 @@ public class GestisciRichiesteCLI extends GenericaCLI{
         if (!utenti.isEmpty()) {
             System.out.println("Richieste in attesa:");
             for (int i = 1; i < (utenti.size() + 1); i++) {
-                UtenteBean utente = utenti.get(i);
+                UtenteBean utente = utenti.get(i - 1);
                 System.out.println("Posizione " + i + ": Username " + utente.getUsername() + " Email " + utente.getEmail());
             }
         } else {
@@ -75,9 +75,9 @@ public class GestisciRichiesteCLI extends GenericaCLI{
             String risposta = scanner.next().toLowerCase();
 
             if (risposta.equals("accetta")) {
-                visualizzarichiestectrlapplicativo.accettaRichiesta(utenti.get(scelta));
+                visualizzarichiestectrlapplicativo.accettaRichiesta(utenti.get(scelta - 1));
             } else if (risposta.equals("rifiuta")) {
-                visualizzarichiestectrlapplicativo.rifiutaRichiesta(utenti.get(scelta));
+                visualizzarichiestectrlapplicativo.rifiutaRichiesta(utenti.get(scelta - 1));
             } else {
                 System.out.println("Scelta non valida");
             }
