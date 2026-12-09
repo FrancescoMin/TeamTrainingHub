@@ -27,18 +27,9 @@ public class UtenteDAOJSON implements UtenteDAO {
     public static final String ALLENATORE = "allenatore";
 
 
-    public boolean esisteUtenteDaEmail(String email) throws EccezioneUtenteInvalido {
-        try {
-            //creazione del path
-            String filePath = PATH_UTENTI + email + JSON;
-
-            //controllo se il file esiste
-            Files.readAllBytes(Paths.get(filePath));
-            return true;
-
-        } catch (IOException e) {
-            throw new EccezioneUtenteInvalido("Utente non esistente");
-        }
+    public boolean esisteUtenteDaEmail(String email) {
+        String filePath = PATH_UTENTI + email + JSON;
+        return Files.exists(Paths.get(filePath));
     }
 
     public void aggiornaUtente(Utente utente) throws EccezioneUtenteInvalido{

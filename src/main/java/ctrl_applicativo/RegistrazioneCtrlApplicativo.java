@@ -3,8 +3,10 @@ package ctrl_applicativo;
 import engineering.bean.RegistrazioneBean;
 import engineering.dao.UtenteDAO;
 import engineering.eccezioni.EccezioneUtenteInvalido;
+import engineering.pattern.Memoria;
 import engineering.pattern.abstract_factory.DAOFactory;
 import modelli.Registrazione;
+import modelli.Utente;
 
 public class RegistrazioneCtrlApplicativo {
 
@@ -22,6 +24,8 @@ public class RegistrazioneCtrlApplicativo {
         }
 
         utenteDAO.inserisciUtenteDaRegistrazione(registrazione);
+        Utente nuovoUtente = utenteDAO.recuperaUtenteDaEmail(registrazione.getEmail());
+        Memoria.getInstance().setUtenteCorrente(nuovoUtente);
     }
 
     private Registrazione ottieniRegistrazione(RegistrazioneBean registrazionebean) {

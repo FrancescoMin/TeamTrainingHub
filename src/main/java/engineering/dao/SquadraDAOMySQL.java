@@ -33,10 +33,10 @@ public class SquadraDAOMySQL implements SquadraDAO {
                     return squadra;
                 }
                 else {
-                    return new Squadra();
+                    throw new EccezioneSquadraInvalida("Squadra non trovata");
                 }
             }
-            catch(EccezioneSquadraInvalida | SQLException e) {
+            catch(SQLException e) {
                 throw new EccezioneSquadraInvalida("Problema con la sessione nella ricerca della squadra");
             }
         }
@@ -204,7 +204,7 @@ public class SquadraDAOMySQL implements SquadraDAO {
     public void iscrizioneUtenteASquadra(Utente utente, Squadra squadra) throws EccezioneSquadraInvalida{
         try {
             //Prima di compiere l'iscrizione devo controllare se la relazione esiste già
-            if (!verificaEsistenzaSquadra(utente.getEmail())) {
+            if (getSquadraDaEmail(utente.getEmail()).getNome().isEmpty()) {
                 //L'iscrizione della squadra per un utente è simile alla creazione per un allenatore solamente che devo prima eliminare la richiesta di iscrizione
                 eliminaRichiestaIscrizione(squadra, utente);
                 creaSquadra(squadra, utente);
@@ -250,8 +250,8 @@ public class SquadraDAOMySQL implements SquadraDAO {
         }
         catch (EccezioneSquadraInvalida e)
         {
-            //se arrivo qui vuol dire che ho lanciato un'eccezione e la probabilmente la squadra non esiste
-            throw new EccezioneSquadraInvalida(e.getMessage());
+            //se la squadra non viene trovata, restituisco false
+            return false;
         }
     }
 

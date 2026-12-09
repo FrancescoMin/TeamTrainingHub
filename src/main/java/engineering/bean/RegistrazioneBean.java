@@ -2,7 +2,7 @@ package engineering.bean;
 
 public class RegistrazioneBean extends LoginBean {
 
-    private String email;
+    private String username;
     private boolean allenatore;
 
 
@@ -12,8 +12,8 @@ public class RegistrazioneBean extends LoginBean {
         setAllenatore(allenatore);
     }
 
-    public String getUsername() {return this.email;}
-    public void setUsername(String username) {this.email = username;}
+    public String getUsername() {return this.username;}
+    public void setUsername(String username) {this.username = username;}
 
     public boolean getAllenatore() {return this.allenatore;}
     public void setAllenatore(boolean allenatore) {this.allenatore = allenatore;}

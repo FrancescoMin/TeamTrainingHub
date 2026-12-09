@@ -120,12 +120,15 @@ public class UtenteDAOMySQL implements UtenteDAO {
         }
     }
 
-    public boolean esisteUtenteDaEmail(String email) throws EccezioneUtenteInvalido{
-        try{
-            return recuperaUtenteDaEmail(email) != null;
+    public boolean esisteUtenteDaEmail(String email) throws EccezioneUtenteInvalido {
+        Connection conn = Connessione.getInstance().getDBConnection();
+        if (conn == null) {
+            throw new EccezioneUtenteInvalido("Connessione con il DB non riuscita");
         }
-        catch(Exception e) {
-            throw new EccezioneUtenteInvalido(e.getMessage());
+        try (ResultSet rs = recuperautentersperemail(conn, email)) {
+            return rs.next();
+        } catch (SQLException e) {
+            throw new EccezioneUtenteInvalido("Errore nella verifica dell'utente");
         }
     }
 
