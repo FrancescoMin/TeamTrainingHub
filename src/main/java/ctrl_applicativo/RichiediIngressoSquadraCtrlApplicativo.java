@@ -9,8 +9,6 @@ import modelli.Utente;
 
 public class RichiediIngressoSquadraCtrlApplicativo {
 
-    private final Memoria istanza = Memoria.getInstance();
-
     public RichiediIngressoSquadraCtrlApplicativo() {
         // Costruttore vuoto di default
     }
@@ -25,7 +23,7 @@ public class RichiediIngressoSquadraCtrlApplicativo {
 
     public void inviaRichiestaAllaSquadra(String nomeSquadra) throws EccezioneSquadraInvalida {
         SquadraDAO squadraDAO = DAOFactory.getDAOFactory().createSquadraDAO();
-        Utente utente = istanza.getUtenteCorrente();
+        Utente utente = Memoria.getInstance().getUtenteCorrente();
 
         Squadra squadra = squadraDAO.ottieniSquadraDaNome(nomeSquadra);
 

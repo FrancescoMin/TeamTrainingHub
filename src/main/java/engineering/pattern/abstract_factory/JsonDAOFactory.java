@@ -3,6 +3,11 @@ package engineering.pattern.abstract_factory;
 import engineering.dao.*;
 
 public class JsonDAOFactory extends DAOFactory {
+
+    JsonDAOFactory() {
+        // Costruttore package-private: istanziabile solo da DAOFactory
+    }
+
     @Override
     public UtenteDAO createUtenteDAO() {
         return new UtenteDAOJSON();

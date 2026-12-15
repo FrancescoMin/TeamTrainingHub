@@ -17,10 +17,8 @@ import modelli.Utente;
 
 public class GestisciRichiesteCtrlApplicativo {
 
-    private final Memoria istanza = Memoria.getInstance();
-    private final Squadra squadra = istanza.getUtenteCorrente().getSquadra();
-
     public List<UtenteBean> recuperaUtentiBean() {
+        Squadra squadra = Memoria.getInstance().getUtenteCorrente().getSquadra();
         List<UtenteBean> utentiBean = new ArrayList<>();
         List<Utente> utenti = squadra.getRichiesteIngresso();
         for (Utente utente : utenti) {
@@ -44,6 +42,7 @@ public class GestisciRichiesteCtrlApplicativo {
     }
 
     public void update(UtenteBean utenteBean, boolean accettato) throws EccezioneSquadraInvalida, EccezioneUtenteInvalido {
+        Squadra squadra = Memoria.getInstance().getUtenteCorrente().getSquadra();
         Utente utente = null;
 
         for (int i = 0; i < squadra.getRichiesteIngresso().size(); i++) {
@@ -72,6 +71,7 @@ public class GestisciRichiesteCtrlApplicativo {
     }
 
     public List<UtenteBean> ottieniRichiesteIngresso() {
+        Squadra squadra = Memoria.getInstance().getUtenteCorrente().getSquadra();
         List<UtenteBean> richiesteIngresso = new ArrayList<>();
         for (Utente utente : squadra.getRichiesteIngresso()) {
             UtenteBean utenteBean = new GiocatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword());

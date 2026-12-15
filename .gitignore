@@ -37,3 +37,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Dati di persistenza / test locali ###
+src/main/resources/persistenza/

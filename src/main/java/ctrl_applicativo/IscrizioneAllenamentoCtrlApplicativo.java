@@ -15,8 +15,6 @@ import java.util.List;
 
 public class IscrizioneAllenamentoCtrlApplicativo{
 
-    private AllenamentoDAO allenamentoDAO; // DAO per interagire con la persistenza
-
     public IscrizioneAllenamentoCtrlApplicativo() {
         //Costruttore vuoto di default
     }
@@ -26,7 +24,7 @@ public class IscrizioneAllenamentoCtrlApplicativo{
         try {
 
             // Recupera gli allenamenti dal DAO e aggiungili alla collezione
-            allenamentoDAO = DAOFactory.getDAOFactory().createAllenamentoDAO();
+            AllenamentoDAO allenamentoDAO = DAOFactory.getDAOFactory().createAllenamentoDAO();
             Memoria singleton = Memoria.getInstance();
             Utente utente = singleton.getUtenteCorrente();
 
@@ -64,7 +62,7 @@ public class IscrizioneAllenamentoCtrlApplicativo{
             utente.getAllenamenti().add(allenamento); // Aggiungi l'allenamento all'utente
 
             // Logica per accettare l'allenamento
-            allenamentoDAO = DAOFactory.getDAOFactory().createAllenamentoDAO();
+            AllenamentoDAO allenamentoDAO = DAOFactory.getDAOFactory().createAllenamentoDAO();
             allenamentoDAO.iscriviUtenteAdAllenamento(allenamento, utente);
 
             // AGGIUNTA: Rimuove l'allenamento accettato dal Subject

@@ -4,6 +4,10 @@ import engineering.dao.*;
 
 public class MySQLDAOFactory extends DAOFactory {
 
+    MySQLDAOFactory() {
+        // Costruttore package-private: istanziabile solo da DAOFactory
+    }
+
     @Override
     public UtenteDAO createUtenteDAO() {
         return new UtenteDAOMySQL();

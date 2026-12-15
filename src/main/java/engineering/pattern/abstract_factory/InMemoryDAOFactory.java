@@ -4,6 +4,10 @@ import engineering.dao.*;
 
 public class InMemoryDAOFactory extends DAOFactory {
 
+    InMemoryDAOFactory() {
+        // Costruttore package-private: istanziabile solo da DAOFactory
+    }
+
     @Override
     public UtenteDAO createUtenteDAO() {
         return new UtenteDAOInMemory();
