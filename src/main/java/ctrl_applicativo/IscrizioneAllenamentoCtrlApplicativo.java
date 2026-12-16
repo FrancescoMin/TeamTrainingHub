@@ -74,6 +74,10 @@ public class IscrizioneAllenamentoCtrlApplicativo{
         }
     }
 
+    public List<AllenamentoBean> ottieniAllenamentiDisponibili() {
+        return trasformazioneAllenamenti(CollezioneAllenamenti.getInstance().getAllenamenti());
+    }
+
     public List<AllenamentoBean> trasformazioneAllenamenti(List<Allenamento> allenamenti){
         List<AllenamentoBean> allenamentiTrasformati = new ArrayList<>();
         for(Allenamento allenamento : allenamenti){

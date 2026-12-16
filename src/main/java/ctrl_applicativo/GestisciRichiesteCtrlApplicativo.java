@@ -24,9 +24,9 @@ public class GestisciRichiesteCtrlApplicativo {
         for (Utente utente : utenti) {
             UtenteBean utenteBean;
             if (utente.getAllenatore()) {
-                utenteBean = new AllenatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword(), utente.getAllenamenti(), utente.getSquadra());
+                utenteBean = new AllenatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword());
             } else {
-                utenteBean = new GiocatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword(), utente.getAllenamenti(), utente.getSquadra());
+                utenteBean = new GiocatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword());
             }
             utentiBean.add(utenteBean);
         }

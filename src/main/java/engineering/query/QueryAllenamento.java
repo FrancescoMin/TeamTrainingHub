@@ -16,19 +16,10 @@ public class QueryAllenamento {
     public static final String CREA_ALLENAMENTO_QUERY = "INSERT INTO allenamento (data, descrizione , utenti_email,orarioInizio , orarioFine ) VALUES (?, ?, ? ,?, ?)";
 
     public static int createAllenamento(Connection connection, Allenamento allenamento , String utentiEmail) throws EccezioneAllenamentoInvalido {
-        try {
-
-            //preparazione dello statement
-            PreparedStatement statement = getPreparedStatement(connection, allenamento, utentiEmail);
-
+        //preparazione dello statement
+        try (PreparedStatement statement = getPreparedStatement(connection, allenamento, utentiEmail)) {
             //esecuzione della query e restituzione del risultato
-            int i=0;
-
-            i=statement.executeUpdate();
-
-            return  i;
-
-
+            return statement.executeUpdate();
         } catch (SQLException e) {
             throw new EccezioneAllenamentoInvalido("Errore nella creazione dell'allenamento nel DB");
         }

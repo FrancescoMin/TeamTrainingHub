@@ -15,26 +15,16 @@ public class QuerySquadra {
     }
 
     public static int createSquadra(Connection connection, String nomeSquadra , String utentiEmail, String allenatore) throws EccezioneSquadraInvalida {
-        try {
-            //creazione della query parametrica
-            String query= "INSERT INTO squadra (codice, utenti_email, allenatore) VALUES (?, ?, ?)";
-
-            //preparazione dello statement
-            PreparedStatement statement = connection.prepareStatement(query);
-
+        //creazione della query parametrica
+        String query = "INSERT INTO squadra (codice, utenti_email, allenatore) VALUES (?, ?, ?)";
+        try (PreparedStatement statement = connection.prepareStatement(query)) {
             //setting dei parametri della query
             statement.setString(1, nomeSquadra);
             statement.setString(2, utentiEmail);
             statement.setString(3, allenatore);
 
             //esecuzione della query e restituzione del risultato
-            int i=0;
-
-
-            i=statement.executeUpdate();
-            return  i;
-
-
+            return statement.executeUpdate();
         } catch (SQLException e) {
             throw new EccezioneSquadraInvalida("Errore di creazione della squadra");
         }
@@ -74,13 +64,9 @@ public class QuerySquadra {
     }
 
     public static int eliminaRichiestaIscrizione(Connection connection, Squadra squadra, String utenteEmail) throws EccezioneSquadraInvalida {
-        try {
-            //creazione della query parametrica
-            String query = "DELETE FROM richiesteiscrizione WHERE Squadra_codice = ? AND utenti_email = ?";
-
-            //preparazione dello statement
-            PreparedStatement statement = connection.prepareStatement(query);
-
+        //creazione della query parametrica
+        String query = "DELETE FROM richiesteiscrizione WHERE Squadra_codice = ? AND utenti_email = ?";
+        try (PreparedStatement statement = connection.prepareStatement(query)) {
             //setting dei parametri della query
             statement.setString(1, squadra.getNome());
             statement.setString(2, utenteEmail);
@@ -93,13 +79,9 @@ public class QuerySquadra {
     }
 
     public static int inserisciRichiestaIscrizione(Connection connection, Squadra squadra , String utenteEmail) throws EccezioneSquadraInvalida {
-        try {
-            //creazione della query parametrica
-            String query = "INSERT INTO richiesteiscrizione (utenti_email, Squadra_codice, Squadra_utenti_email) VALUES ( ? , ? , ? )";
-
-            //preparazione dello statement
-            PreparedStatement statement = connection.prepareStatement(query);
-
+        //creazione della query parametrica
+        String query = "INSERT INTO richiesteiscrizione (utenti_email, Squadra_codice, Squadra_utenti_email) VALUES ( ? , ? , ? )";
+        try (PreparedStatement statement = connection.prepareStatement(query)) {
             //setting dei parametri della query
             statement.setString(1, utenteEmail);
             statement.setString(2, squadra.getNome());

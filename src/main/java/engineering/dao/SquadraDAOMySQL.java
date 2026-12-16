@@ -25,7 +25,8 @@ public class SquadraDAOMySQL implements SquadraDAO {
         //apriamo la connessione con il DB
         conn = Connessione.getInstance().getDBConnection();
         if (conn != null) {
-            try(ResultSet rs = QuerySquadra.getsquadrarsdanome(conn,nomeSquadra)) {
+            try (ResultSet rs = QuerySquadra.getsquadrarsdanome(conn, nomeSquadra);
+                 Statement stmt = rs.getStatement()) {
                 //invocazione del metodo per la ricerca della squadra in funzione del nome
 
                 if(rs.next()) {
@@ -52,7 +53,8 @@ public class SquadraDAOMySQL implements SquadraDAO {
         //apriamo la connessione con il DB
         conn = Connessione.getInstance().getDBConnection();
         if (conn != null) {
-            try(ResultSet rs = QuerySquadra.recuperasquadrersperemail(conn, email)) {
+            try (ResultSet rs = QuerySquadra.recuperasquadrersperemail(conn, email);
+                 Statement stmt = rs.getStatement()) {
                 //invocazione del metodo per la ricerca della squadra in funzione del nome
                 if(rs.next()) {
                     squadra = new Squadra(rs.getString("codice"), rs.getString("allenatore"));
@@ -87,7 +89,8 @@ public class SquadraDAOMySQL implements SquadraDAO {
         //apriamo la connessione con il DB
         conn = Connessione.getInstance().getDBConnection();
         if (conn != null) {
-            try(ResultSet rs = QuerySquadra.getrichiesteiscrizionerspersquadra(conn, squadra))
+            try (ResultSet rs = QuerySquadra.getrichiesteiscrizionerspersquadra(conn, squadra);
+                 Statement stmt = rs.getStatement())
             {
                 //invocazione del metodo per la ricerca delle richieste di iscrizione in funzione della squadra
                 while(rs.next()) {
@@ -157,7 +160,8 @@ public class SquadraDAOMySQL implements SquadraDAO {
         conn = Connessione.getInstance().getDBConnection();
         if (conn != null) {
             for (Utente utente : squadra.getRichiesteIngresso()) {
-                try (ResultSet rs = QuerySquadra.getrichiestaiscrizionersperemail(conn, squadra ,utente.getEmail())) {
+                try (ResultSet rs = QuerySquadra.getrichiestaiscrizionersperemail(conn, squadra, utente.getEmail());
+                     Statement stmt = rs.getStatement()) {
 
                     if (!rs.next()) {
                         aggiungiRichiestaASquadra(squadra, utente);

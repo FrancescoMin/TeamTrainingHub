@@ -7,7 +7,6 @@ import engineering.pattern.observer.Observer;
 import javafx.application.Platform;
 import javafx.fxml.*;
 import javafx.scene.control.*;
-import modelli.Allenamento;
 import viste.first.basi.BaseTabelleCtrlGrafico;
 import viste.first.utils.ConsultaAllenamentiTabella;
 import viste.first.utils.BottoneSingolo;
@@ -34,7 +33,6 @@ public class IscrizioneAllenamentoCtrlGrafico implements Initializable, Observer
     private TableColumn<AllenamentoBean, String> colAccetta;
 
     private CollezioneAllenamenti collezioneAllenamenti;
-    private List<Allenamento> allenamenti = new ArrayList<>();
     private List<AllenamentoBean> allenamentiBean = new ArrayList<>();
     private final IscrizioneAllenamentoCtrlApplicativo iscrizioneAllenamentoCtrlApplicativo = new IscrizioneAllenamentoCtrlApplicativo();
     private final ConsultaAllenamentiTabella tabellaAllenamenti = new ConsultaAllenamentiTabella();
@@ -55,9 +53,14 @@ public class IscrizioneAllenamentoCtrlGrafico implements Initializable, Observer
             List<String> nameColumns = Arrays.asList("data", "orarioInizio", "orarioFine", "descrizione");
             colAccetta.setCellFactory(button -> new BottoneSingolo(this));
 
-            // Registrazione dell'Observer sul Subject
+            // Registrazione dell'Observer sul Subject e detach automatico al cambio scena
             collezioneAllenamenti = CollezioneAllenamenti.getInstance();
             collezioneAllenamenti.attach(this);
+            tableViewAllenamenti.sceneProperty().addListener((obs, oldScene, newScene) -> {
+                if (newScene == null) {
+                    detachObserver();
+                }
+            });
 
             GestoreTabella.setColumnsTableView(columns, nameColumns);
 
@@ -105,8 +108,7 @@ public class IscrizioneAllenamentoCtrlGrafico implements Initializable, Observer
     public void update() {
         System.out.println("--> [Observer - IscrizioneAllenamentoCtrlGrafico] Ricevuto update()! Aggiorno la tabella...");
 
-        allenamenti = collezioneAllenamenti.getAllenamenti();
-        allenamentiBean = iscrizioneAllenamentoCtrlApplicativo.trasformazioneAllenamenti(allenamenti);
+        allenamentiBean = iscrizioneAllenamentoCtrlApplicativo.ottieniAllenamentiDisponibili();
 
         // Aggiornamento reattivo sul thread grafico JavaFX
         Platform.runLater(() -> {

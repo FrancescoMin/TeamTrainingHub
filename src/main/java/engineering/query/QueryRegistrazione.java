@@ -16,8 +16,7 @@ public class QueryRegistrazione {
     public static int inserisciUtenteQuery(Connection connection, Registrazione registrazione) throws EccezioneUtenteInvalido {
         String sql = "INSERT INTO utenti(username, email, password, allenatore) VALUES (?, ?, ?, ?)";
 
-        try {
-            PreparedStatement ps = connection.prepareStatement(sql);
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, registrazione.getUsername());
             ps.setString(2, registrazione.getEmail());
             ps.setString(3, registrazione.getPassword());

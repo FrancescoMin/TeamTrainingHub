@@ -5,6 +5,7 @@ import engineering.eccezioni.EccezioneSquadraInvalida;
 import engineering.eccezioni.EccezioneUtenteInvalido;
 import modelli.*;
 
+import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -97,12 +98,9 @@ public class SquadraDAOJSON implements SquadraDAO {
 
         } catch (IOException e) {
 
-            try {//se arrivo qui vuol dire che sto facendo una modifica e il file esiste, quindi posso sovrascriverlo
-                FileWriter writer = new FileWriter(filePath);
-
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
                 //salvataggio dell'oggetto serializzato utente nel file json
                 writer.write(gson.toJson(jsonObject));
-                writer.close();
             }
             catch (IOException e2) {
                 throw new EccezioneSquadraInvalida("Errore di creazione della squadra");
@@ -135,11 +133,10 @@ public class SquadraDAOJSON implements SquadraDAO {
             Files.readAllBytes(Paths.get(filePath));
 
             //se arrivo qui vuol dire che sto facendo una modifica e il file esiste, quindi posso sovrascriverlo
-            FileWriter writer = new FileWriter(filePath);
-
-            //salvataggio dell'oggetto serializzato utente nel file json
-            writer.write(gson.toJson(jsonObject));
-            writer.close();
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+                //salvataggio dell'oggetto serializzato utente nel file json
+                writer.write(gson.toJson(jsonObject));
+            }
 
         } catch (IOException e) {
 

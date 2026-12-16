@@ -43,7 +43,6 @@ public class UtenteDAOJSON implements UtenteDAO {
 
             // Create a Gson object
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
-            FileWriter writer = new FileWriter(filePath);
 
             // Step 1: Serialize the Person object to a JSON string
             String jsonString = gson.toJson(serializzazioneUtente(utente));
@@ -52,8 +51,9 @@ public class UtenteDAOJSON implements UtenteDAO {
             JsonObject jsonObject = JsonParser.parseString(jsonString).getAsJsonObject();
 
             //salvataggio dell'oggetto serializzato utente nel file json
-            writer.write(gson.toJson(jsonObject));
-            writer.close();
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+                writer.write(gson.toJson(jsonObject));
+            }
 
         } catch (IOException e) {
             //creazione del file con nome username dell'utente in formato json
@@ -88,11 +88,10 @@ public class UtenteDAOJSON implements UtenteDAO {
                 String serial = gson.toJson(jsonObject);
 
                 //creazione del file con nome username dell'utente in formato json
-                FileWriter writer = new FileWriter(filePath);
-
-                //salvataggio dell'oggetto serializzato utente nel file json
-                writer.write(serial);
-                writer.close();
+                try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+                    //salvataggio dell'oggetto serializzato utente nel file json
+                    writer.write(serial);
+                }
             }
             catch (IOException e1) {
                 throw new EccezioneUtenteInvalido(e1.getMessage());

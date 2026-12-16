@@ -57,7 +57,8 @@ public class UtenteDAOMySQL implements UtenteDAO {
         //apriamo la connessione con il DB
         conn = Connessione.getInstance().getDBConnection();
         if (conn != null) {
-            try(ResultSet rs = recuperautentersperemail(conn, email)) {
+            try (ResultSet rs = recuperautentersperemail(conn, email);
+                 Statement stmt = rs.getStatement()) {
 
                 //invocazione del metodo per la ricerca dell'utente in funzione della variabile di ricerca
 
@@ -125,7 +126,8 @@ public class UtenteDAOMySQL implements UtenteDAO {
         if (conn == null) {
             throw new EccezioneUtenteInvalido("Connessione con il DB non riuscita");
         }
-        try (ResultSet rs = recuperautentersperemail(conn, email)) {
+        try (ResultSet rs = recuperautentersperemail(conn, email);
+             Statement stmt = rs.getStatement()) {
             return rs.next();
         } catch (SQLException e) {
             throw new EccezioneUtenteInvalido("Errore nella verifica dell'utente");

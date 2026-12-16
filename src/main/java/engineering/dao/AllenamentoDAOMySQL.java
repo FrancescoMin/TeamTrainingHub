@@ -8,6 +8,7 @@ import modelli.Utente;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -52,7 +53,8 @@ public class AllenamentoDAOMySQL implements AllenamentoDAO {
         conn = Connessione.getInstance().getDBConnection();
 
         if (conn != null) {
-            try (ResultSet rsAll = recuperaallenamentirsperemail(conn, email);){
+            try (ResultSet rsAll = recuperaallenamentirsperemail(conn, email);
+                 Statement stmt = rsAll.getStatement()) {
                 //invocazione del metodo per la ricerca dell'utente in funzione della email
 
                 List<Allenamento> allenamenti = new ArrayList<>();
@@ -77,7 +79,8 @@ public class AllenamentoDAOMySQL implements AllenamentoDAO {
         //apriamo la connessione con il DB
         conn = Connessione.getInstance().getDBConnection();
         if (conn != null) {
-            try(ResultSet rsAll = recuperaallenamentirsperemail(conn, email))
+            try (ResultSet rsAll = recuperaallenamentirsperemail(conn, email);
+                 Statement stmt = rsAll.getStatement())
             {
                 //invocazione del metodo per la ricerca dell'utente in funzione della email
                 while (rsAll.next()){

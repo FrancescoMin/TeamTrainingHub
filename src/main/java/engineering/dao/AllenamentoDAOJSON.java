@@ -6,6 +6,7 @@ import engineering.eccezioni.EccezioneUtenteInvalido;
 import modelli.Allenamento;
 import modelli.Utente;
 
+import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -75,11 +76,10 @@ public class AllenamentoDAOJSON implements AllenamentoDAO {
                 String serial = gson.toJson(allenamento);
 
                 //creazione del file con nome username dell'utente in formato json
-                FileWriter writer = new FileWriter(filePath);
-
-                //salvataggio dell'oggetto serializzato utente nel file json
-                writer.write(serial);
-                writer.close();
+                try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+                    //salvataggio dell'oggetto serializzato utente nel file json
+                    writer.write(serial);
+                }
             }
             catch (IOException e1) {
                 throw new EccezioneUtenteInvalido(e1.getMessage());

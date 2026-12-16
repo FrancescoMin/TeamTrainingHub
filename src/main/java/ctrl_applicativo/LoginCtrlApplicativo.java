@@ -35,9 +35,9 @@ public class LoginCtrlApplicativo {
             Memoria.getInstance().setUtenteCorrente(utente);
 
             if (utente.getAllenatore()) {
-                return new AllenatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword(), utente.getAllenamenti(), utente.getSquadra());
+                return new AllenatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword());
             } else {
-                return new GiocatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword(), utente.getAllenamenti(), utente.getSquadra());
+                return new GiocatoreBean(utente.getUsername(), utente.getEmail(), utente.getPassword());
             }
         } catch (EccezionePasswordErrata e) {
             throw new EccezionePasswordErrata(e.getMessage());
